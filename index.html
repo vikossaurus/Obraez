@@ -18,6 +18,7 @@ body{margin:0;background:var(--bg);color:var(--text);
 font:14px Inter,system-ui,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
 
 .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
@@ -92,12 +93,11 @@ align-items:center;margin-bottom:14px}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
 gap:10px;margin-top:12px}
 .photo{border:1px solid var(--line);border-radius:10px;
-overflow:hidden;background:#0c121a}
+overflow:hidden;background:#0c121a;display:block}
 .photo img{width:100%;height:115px;object-fit:cover;display:block}
 .photo small{display:block;padding:7px;color:var(--muted);overflow-wrap:anywhere}
 .entry{padding:16px;border-bottom:1px solid var(--line)}
 .entry:last-child{border-bottom:0}
-.entry-top{display:flex;justify-content:space-between;gap:10px}
 .entry h3{margin:0 0 5px;font-size:14px}
 .notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
 .toast{position:fixed;bottom:20px;right:20px;background:#202c3b;
@@ -126,7 +126,6 @@ z-index:10;max-width:min(420px,90vw)}
 
 <body>
 
-<!-- LOGIN -->
 <section id="authScreen" class="auth-wrap">
  <div class="auth-card">
   <div class="brand">OBRA<span>FLOW</span></div>
@@ -144,31 +143,25 @@ z-index:10;max-width:min(420px,90vw)}
     <input id="authPassword" type="password" minlength="8"
     autocomplete="current-password" required placeholder="Mínimo 8 caracteres">
    </div>
-   <button class="btn primary full" id="authSubmit">Entrar</button>
+   <button type="submit" class="btn primary full" id="authSubmit">Entrar</button>
   </form>
 
   <div class="auth-actions">
-   <button class="btn secondary full" id="toggleAuth" type="button">
-    Criar conta
-   </button>
+   <button class="btn secondary full" id="toggleAuth" type="button">Criar conta</button>
   </div>
-  <p class="notice">
-   A autenticação é gerida pelo Supabase.
-  </p>
+  <p class="notice">A autenticação é gerida pelo Supabase.</p>
  </div>
 </section>
 
-<!-- APLICAÇÃO -->
 <div id="appScreen" class="app hidden">
-
  <aside class="sidebar">
   <div class="brand">OBRA<span>FLOW</span></div>
   <nav class="nav">
-   <button class="active" data-page="dashboard" data-icon="▦">Dashboard</button>
-   <button data-page="works" data-icon="⌂">Obras</button>
-   <button data-page="diary" data-icon="▤">Diário de obra</button>
+   <button type="button" class="active" data-page="dashboard" data-icon="▦">Dashboard</button>
+   <button type="button" data-page="works" data-icon="⌂">Obras</button>
+   <button type="button" data-page="diary" data-icon="▤">Diário de obra</button>
   </nav>
-  <div class="sidebar-foot">BETA 0.3 · CLOUD</div>
+  <div class="sidebar-foot">BETA 0.4 · CLOUD</div>
  </aside>
 
  <main>
@@ -178,8 +171,8 @@ z-index:10;max-width:min(420px,90vw)}
     <div class="sub" id="pageSub">Acompanha a atividade da empresa.</div>
    </div>
    <div class="actions">
-    <button class="btn secondary" id="logoutBtn">Terminar sessão</button>
-    <button class="btn primary" id="newWorkTop">+ Adicionar obra</button>
+    <button type="button" class="btn secondary" id="logoutBtn">Terminar sessão</button>
+    <button type="button" class="btn primary" id="newWorkTop">+ Adicionar obra</button>
    </div>
   </header>
 
@@ -202,7 +195,7 @@ z-index:10;max-width:min(420px,90vw)}
    <div class="section">
     <div class="section-head">
      <h2>Obras recentes</h2>
-     <button class="btn secondary" data-goto="works">Ver todas</button>
+     <button type="button" class="btn secondary" data-goto="works">Ver todas</button>
     </div>
     <div id="recentWorks" class="table-wrap"></div>
    </div>
@@ -211,7 +204,7 @@ z-index:10;max-width:min(420px,90vw)}
   <section id="works" class="page">
    <div class="section-head">
     <h2>As minhas obras</h2>
-    <button class="btn primary" id="newWorkBtn">+ Adicionar obra</button>
+    <button type="button" class="btn primary" id="newWorkBtn">+ Adicionar obra</button>
    </div>
    <div id="worksList" class="table-wrap"></div>
   </section>
@@ -219,28 +212,25 @@ z-index:10;max-width:min(420px,90vw)}
   <section id="diary" class="page">
    <div class="section-head">
     <h2>Diário de obra</h2>
-    <button class="btn primary" id="newEntryBtn">+ Novo registo</button>
+    <button type="button" class="btn primary" id="newEntryBtn">+ Novo registo</button>
    </div>
    <div id="diaryList" class="panel"></div>
   </section>
-
  </main>
 </div>
 
-<!-- MODAL NOVA OBRA -->
 <div id="workModal" class="modal">
  <div class="dialog">
   <div class="dialog-head">
    <h2>Adicionar obra</h2>
-   <button class="btn secondary" data-close="workModal">✕</button>
+   <button type="button" class="btn secondary" data-close="workModal">✕</button>
   </div>
 
   <form id="workForm">
    <div class="form-grid">
     <div class="wide field">
      <label>Nome da obra *</label>
-     <input id="workName" required maxlength="150"
-     placeholder="Ex.: Remodelação de cozinha">
+     <input id="workName" required maxlength="150" placeholder="Ex.: Remodelação de cozinha">
     </div>
     <div class="field">
      <label>Nome do cliente</label>
@@ -274,18 +264,17 @@ z-index:10;max-width:min(420px,90vw)}
    </div>
    <div class="form-actions">
     <button type="button" class="btn secondary" data-close="workModal">Cancelar</button>
-    <button class="btn primary">Guardar obra</button>
+    <button type="submit" class="btn primary">Guardar obra</button>
    </div>
   </form>
  </div>
 </div>
 
-<!-- MODAL DIÁRIO -->
 <div id="entryModal" class="modal">
  <div class="dialog">
   <div class="dialog-head">
    <h2>Novo registo no diário</h2>
-   <button class="btn secondary" data-close="entryModal">✕</button>
+   <button type="button" class="btn secondary" data-close="entryModal">✕</button>
   </div>
 
   <form id="entryForm">
@@ -312,8 +301,7 @@ z-index:10;max-width:min(420px,90vw)}
     </div>
     <div class="wide field">
      <label>Título *</label>
-     <input id="entryTitle" required maxlength="150"
-     placeholder="Ex.: Instalação elétrica">
+     <input id="entryTitle" required maxlength="150" placeholder="Ex.: Instalação elétrica">
     </div>
     <div class="wide field">
      <label>Descrição</label>
@@ -321,115 +309,97 @@ z-index:10;max-width:min(420px,90vw)}
     </div>
     <div class="wide field">
      <label>Fotografias (JPG, PNG ou WebP; até 5 MB cada)</label>
-     <input id="entryPhotos" type="file"
-     accept="image/jpeg,image/png,image/webp" multiple>
+     <input id="entryPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
      <div id="photoPreview" class="photo-grid"></div>
-     <div class="notice">
-      Podes selecionar várias fotografias. As imagens serão guardadas
-      no bucket privado do ObraFlow.
-     </div>
+     <div class="notice">Podes selecionar várias fotografias. As imagens serão guardadas no bucket privado.</div>
     </div>
    </div>
 
    <div class="form-actions">
     <button type="button" class="btn secondary" data-close="entryModal">Cancelar</button>
-    <button class="btn primary" id="saveEntryBtn">Guardar registo</button>
+    <button type="submit" class="btn primary" id="saveEntryBtn">Guardar registo</button>
    </div>
   </form>
  </div>
 </div>
 
-<div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast hidden" role="status"></div>
 
 <script>
-// ======================================
-// CONFIGURAÇÃO SUPABASE
-// ======================================
+"use strict";
 
+// CONFIGURAÇÃO
 const SUPABASE_URL = 'https://igqabhigppweepopypni.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_53lfLiYRzSEkzrEVMCOEDQ_6wd4OBvp';
+const BUCKET = 'obraflow-photos';
 
-const db = supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
-);
+const $ = id => document.getElementById(id);
 
+let db;
 let currentUser = null;
 let worksCache = [];
 let diaryCache = [];
 let authMode = 'login';
-
-const $ = id => document.getElementById(id);
+let loading = false;
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
- '&':'&amp;',
- '<':'&lt;',
- '>':'&gt;',
- '"':'&quot;',
- "'":'&#39;'
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 
-const today = () => {
+function today(){
  const d = new Date();
- return [
-  d.getFullYear(),
-  String(d.getMonth()+1).padStart(2,'0'),
-  String(d.getDate()).padStart(2,'0')
- ].join('-');
-};
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
 
 function notify(message){
- $('toast').textContent = message;
- $('toast').classList.remove('hidden');
- setTimeout(()=>$('toast').classList.add('hidden'),4500);
+ const toast=$('toast');
+ toast.textContent=message;
+ toast.classList.remove('hidden');
+ clearTimeout(notify.timer);
+ notify.timer=setTimeout(()=>toast.classList.add('hidden'),5000);
 }
 
 function datePt(value){
- return value
- ? new Date(value+'T12:00:00').toLocaleDateString('pt-PT')
- : '—';
+ if(!value)return '—';
+ return new Date(value+'T12:00:00').toLocaleDateString('pt-PT');
 }
 
 function showModal(id){$(id).classList.add('show')}
 function closeModal(id){$(id).classList.remove('show')}
 
+// MODAIS
 document.querySelectorAll('[data-close]').forEach(button=>{
  button.addEventListener('click',()=>closeModal(button.dataset.close));
 });
 
 document.querySelectorAll('.modal').forEach(modal=>{
  modal.addEventListener('click',event=>{
-  if(event.target===modal) modal.classList.remove('show');
+  if(event.target===modal)modal.classList.remove('show');
  });
 });
 
-// ======================================
 // AUTENTICAÇÃO
-// ======================================
-
 function setAuthMode(mode){
  authMode=mode;
  $('authTitle').textContent=mode==='login'?'Entrar na conta':'Criar conta';
- $('authHint').textContent=mode==='login'
-  ?'Acede à gestão das tuas obras.'
-  :'Cria a conta da tua empresa.';
+ $('authHint').textContent=mode==='login'?'Acede à gestão das tuas obras.':'Cria a conta da tua empresa.';
  $('authSubmit').textContent=mode==='login'?'Entrar':'Criar conta';
  $('toggleAuth').textContent=mode==='login'?'Criar conta':'Já tenho conta';
- $('authPassword').autocomplete=mode==='login'
-  ?'current-password':'new-password';
+ $('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
 }
 
-$('toggleAuth').onclick=()=>{
+$('toggleAuth').addEventListener('click',()=>{
  setAuthMode(authMode==='login'?'signup':'login');
-};
+});
 
-$('authForm').onsubmit=async event=>{
+$('authForm').addEventListener('submit',async event=>{
  event.preventDefault();
 
  const email=$('authEmail').value.trim();
  const password=$('authPassword').value;
+ const button=$('authSubmit');
 
- $('authSubmit').disabled=true;
+ button.disabled=true;
 
  try{
   let result;
@@ -440,30 +410,24 @@ $('authForm').onsubmit=async event=>{
    result=await db.auth.signUp({email,password});
   }
 
-  if(result.error) throw result.error;
+  if(result.error)throw result.error;
 
   if(authMode==='signup'&&!result.data.session){
-   notify('Conta criada, mas o Supabase ainda exige confirmação de email. Verifica a configuração Confirm email.');
+   notify('Conta criada. O Supabase ainda pode exigir confirmação de email. Verifica a configuração Confirm email.');
    setAuthMode('login');
   }else{
-   notify(authMode==='signup'?'Conta criada com sucesso.':'Sessão iniciada.');
+   notify(authMode==='signup'?'Conta criada!':'Sessão iniciada!');
   }
-
  }catch(error){
   notify('Erro de autenticação: '+error.message);
  }finally{
-  $('authSubmit').disabled=false;
+  button.disabled=false;
  }
-};
+});
 
-$('logoutBtn').onclick=async()=>{
- await db.auth.signOut();
- notify('Sessão terminada.');
-};
-
-db.auth.onAuthStateChange((_event,session)=>{
- currentUser=session?.user||null;
- updateAuthView();
+$('logoutBtn').addEventListener('click',async()=>{
+ const {error}=await db.auth.signOut();
+ if(error)notify('Erro ao terminar sessão: '+error.message);
 });
 
 async function updateAuthView(){
@@ -474,15 +438,17 @@ async function updateAuthView(){
  }else{
   $('appScreen').classList.add('hidden');
   $('authScreen').classList.remove('hidden');
+  worksCache=[];
+  diaryCache=[];
  }
 }
 
-// ======================================
 // NAVEGAÇÃO
-// ======================================
-
 function gotoPage(name){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const allowed=['dashboard','works','diary'];
+ if(!allowed.includes(name))return;
+
+ document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
  $(name).classList.add('active');
 
  document.querySelectorAll('.nav button').forEach(button=>{
@@ -497,60 +463,54 @@ function gotoPage(name){
 
  $('pageTitle').textContent=titles[name][0];
  $('pageSub').textContent=titles[name][1];
-
  $('newWorkTop').classList.toggle('hidden',name==='diary');
 }
 
 document.querySelectorAll('.nav button').forEach(button=>{
- button.onclick=()=>gotoPage(button.dataset.page);
+ button.addEventListener('click',()=>gotoPage(button.dataset.page));
 });
 
 document.querySelectorAll('[data-goto]').forEach(button=>{
- button.onclick=()=>gotoPage(button.dataset.goto);
+ button.addEventListener('click',()=>gotoPage(button.dataset.goto));
 });
 
-// ======================================
 // ADICIONAR OBRA
-// ======================================
-
 function openWorkModal(){
  $('workForm').reset();
  $('workDate').value=today();
  showModal('workModal');
 }
 
-$('newWorkTop').onclick=openWorkModal;
-$('newWorkBtn').onclick=openWorkModal;
+$('newWorkTop').addEventListener('click',openWorkModal);
+$('newWorkBtn').addEventListener('click',openWorkModal);
 
-$('workForm').onsubmit=async event=>{
+$('workForm').addEventListener('submit',async event=>{
  event.preventDefault();
+
+ if(!currentUser)return notify('Inicia sessão primeiro.');
 
  const button=event.submitter;
  button.disabled=true;
 
  try{
-  let client_id=null;
+  let clientId=null;
   const clientName=$('clientName').value.trim();
 
   if(clientName){
-   const {data:client,error:clientError}=await db
-    .from('clients')
-    .insert({
-     user_id:currentUser.id,
-     name:clientName,
-     phone:$('clientPhone').value.trim()||null
-    })
-    .select('id')
-    .single();
+   const {data:client,error}=await db.from('clients').insert({
+    user_id:currentUser.id,
+    name:clientName,
+    phone:$('clientPhone').value.trim()||null
+   }).select('id').single();
 
-   if(clientError) throw clientError;
-   client_id=client.id;
+   if(error)throw error;
+   clientId=client.id;
   }
 
   const payload={
    user_id:currentUser.id,
    name:$('workName').value.trim(),
-   client_id,
+   client_id:clientId,
    address:$('workAddress').value.trim()||null,
    status:$('workStatus').value,
    start_date:$('workDate').value||null,
@@ -558,93 +518,74 @@ $('workForm').onsubmit=async event=>{
   };
 
   const {error}=await db.from('works').insert(payload);
-  if(error) throw error;
+  if(error)throw error;
 
   closeModal('workModal');
   $('workForm').reset();
-
   await loadAll();
   gotoPage('works');
-  notify('Obra adicionada com sucesso.');
-
+  notify('Obra adicionada com sucesso!');
  }catch(error){
   notify('Erro ao adicionar obra: '+error.message);
  }finally{
   button.disabled=false;
  }
-};
+});
 
-// ======================================
-// APAGAR OBRA E FOTOGRAFIAS
-// ======================================
-
+// APAGAR OBRA
 async function deleteWork(workId){
  const work=worksCache.find(w=>w.id===workId);
  if(!work)return;
 
- const confirmed=confirm(
-  `Queres apagar a obra "${work.name}"? Todos os registos e fotografias associados também serão apagados.`
- );
-
- if(!confirmed)return;
+ if(!confirm(`Apagar "${work.name}" e todos os registos e fotografias associados?`))return;
 
  try{
-  // Procurar entradas do diário
   const {data:entries,error:entriesError}=await db
-   .from('diary_entries')
-   .select('id')
-   .eq('work_id',workId);
+   .from('diary_entries').select('id').eq('work_id',workId);
 
   if(entriesError)throw entriesError;
 
-  const entryIds=(entries||[]).map(entry=>entry.id);
+  const ids=(entries||[]).map(entry=>entry.id);
 
-  // Procurar fotografias
-  if(entryIds.length){
+  if(ids.length){
    const {data:photos,error:photosError}=await db
-    .from('photos')
-    .select('storage_path')
-    .in('diary_entry_id',entryIds);
+    .from('photos').select('storage_path').in('diary_entry_id',ids);
 
    if(photosError)throw photosError;
 
-   const paths=(photos||[])
-    .map(photo=>photo.storage_path)
-    .filter(Boolean);
+   const paths=(photos||[]).map(photo=>photo.storage_path).filter(Boolean);
 
-   // Apagar ficheiros do Storage
    for(let i=0;i<paths.length;i+=100){
-    const {error:storageError}=await db.storage
-     .from('obraflow-photos')
-     .remove(paths.slice(i,i+100));
-
-    if(storageError)throw storageError;
+    const {error}=await db.storage.from(BUCKET).remove(paths.slice(i,i+100));
+    if(error)throw error;
    }
   }
 
-  // Apagar a obra. As entradas e linhas de fotos
-  // são removidas pela relação ON DELETE CASCADE.
-  const {error:deleteError}=await db
-   .from('works')
-   .delete()
-   .eq('id',workId)
-   .eq('user_id',currentUser.id);
+  const {error:deleteError}=await db.from('works')
+   .delete().eq('id',workId).eq('user_id',currentUser.id);
 
   if(deleteError)throw deleteError;
 
   await loadAll();
-  notify('Obra e registos associados apagados.');
-
+  notify('Obra apagada!');
  }catch(error){
   notify('Erro ao apagar obra: '+error.message);
  }
 }
 
-// ======================================
-// DIÁRIO E FOTOGRAFIAS
-// ======================================
+// A lista de obras usa delegação de eventos para os botões apagar.
+$('worksList').addEventListener('click',event=>{
+ const button=event.target.closest('[data-delete-work]');
+ if(button)deleteWork(button.dataset.deleteWork);
+});
 
-$('newEntryBtn').onclick=()=>{
+$('recentWorks').addEventListener('click',event=>{
+ const button=event.target.closest('[data-delete-work]');
+ if(button)deleteWork(button.dataset.deleteWork);
+});
+
+// NOVO REGISTO
+$('newEntryBtn').addEventListener('click',()=>{
  if(!worksCache.length){
   notify('Cria primeiro uma obra.');
   gotoPage('works');
@@ -660,9 +601,9 @@ $('newEntryBtn').onclick=()=>{
  ).join('');
 
  showModal('entryModal');
-};
+});
 
-// Pré-visualização das fotografias
+// PRÉ-VISUALIZAÇÃO DE FOTOGRAFIAS
 $('entryPhotos').addEventListener('change',()=>{
  const preview=$('photoPreview');
  preview.innerHTML='';
@@ -688,4 +629,231 @@ $('entryPhotos').addEventListener('change',()=>{
   img.src=url;
   img.alt=file.name;
 
- 
+  const caption=document.createElement('small');
+  caption.textContent=file.name;
+
+  card.append(img,caption);
+  preview.append(card);
+ }
+});
+
+// GUARDAR REGISTO E FOTOGRAFIAS
+$('entryForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+
+ if(!currentUser)return notify('Inicia sessão primeiro.');
+
+ const button=$('saveEntryBtn');
+ button.disabled=true;
+
+ let entryId=null;
+ const uploadedPaths=[];
+
+ try{
+  const files=Array.from($('entryPhotos').files||[]);
+
+  for(const file of files){
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type))
+    throw new Error('Formato inválido: '+file.name);
+
+   if(file.size>5*1024*1024)
+    throw new Error('Imagem demasiado grande: '+file.name);
+  }
+
+  const {data:entry,error:entryError}=await db.from('diary_entries')
+   .insert({
+    user_id:currentUser.id,
+    work_id:$('entryWork').value,
+    title:$('entryTitle').value.trim(),
+    description:$('entryDescription').value.trim()||null,
+    category:$('entryCategory').value,
+    entry_date:$('entryDate').value
+   }).select('id').single();
+
+  if(entryError)throw entryError;
+  entryId=entry.id;
+
+  for(const file of files){
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+   const path=`${currentUser.id}/${entryId}/${crypto.randomUUID()}-${safeName}`;
+
+   const {error:uploadError}=await db.storage.from(BUCKET)
+    .upload(path,file,{contentType:file.type,upsert:false});
+
+   if(uploadError)throw uploadError;
+   uploadedPaths.push(path);
+
+   const {error:photoError}=await db.from('photos').insert({
+    user_id:currentUser.id,
+    diary_entry_id:entryId,
+    storage_path:path
+   });
+
+   if(photoError)throw photoError;
+  }
+
+  closeModal('entryModal');
+  $('entryForm').reset();
+  $('photoPreview').innerHTML='';
+
+  await loadAll();
+  gotoPage('diary');
+  notify('Registo e fotografias guardados!');
+ }catch(error){
+  if(uploadedPaths.length){
+   await db.storage.from(BUCKET).remove(uploadedPaths);
+  }
+  notify('Erro ao guardar: '+error.message);
+ }finally{
+  button.disabled=false;
+ }
+});
+
+// CARREGAR DADOS
+async function loadAll(){
+ if(!currentUser||loading)return;
+
+ loading=true;
+
+ try{
+  const [worksResult,diaryResult]=await Promise.all([
+   db.from('works').select('*, clients(name,phone)')
+    .order('created_at',{ascending:false}),
+   db.from('diary_entries').select('*')
+    .order('entry_date',{ascending:false})
+  ]);
+
+  if(worksResult.error)throw worksResult.error;
+  if(diaryResult.error)throw diaryResult.error;
+
+  worksCache=worksResult.data||[];
+  diaryCache=diaryResult.data||[];
+
+  await render();
+ }catch(error){
+  notify('Erro ao carregar dados: '+error.message);
+ }finally{
+  loading=false;
+ }
+}
+
+// TABELA DE OBRAS
+function workTable(items){
+ if(!items.length)return '<div class="empty">Ainda não existem obras.</div>';
+
+ return `<table>
+ <thead><tr>
+ <th>Obra</th><th>Cliente</th><th>Início</th><th>Estado</th><th>Ações</th>
+ </tr></thead>
+ <tbody>
+ ${items.map(work=>`
+  <tr>
+   <td><b>${esc(work.name)}</b><br><span class="muted">${esc(work.address||'')}</span></td>
+   <td>${esc(work.clients?.name||'—')}<br><span class="muted">${esc(work.clients?.phone||'')}</span></td>
+   <td>${datePt(work.start_date)}</td>
+   <td><span class="tag">${esc(work.status||'—')}</span></td>
+   <td><button type="button" class="danger" data-delete-work="${esc(work.id)}">Apagar</button></td>
+  </tr>
+ `).join('')}
+ </tbody></table>`;
+}
+
+// RENDERIZAR APLICAÇÃO
+async function render(){
+ $('statTotal').textContent=worksCache.length;
+ $('statActive').textContent=worksCache.filter(w=>w.status==='Em curso').length;
+ $('statEntries').textContent=diaryCache.length;
+
+ $('worksList').innerHTML=workTable(worksCache);
+ $('recentWorks').innerHTML=workTable(worksCache.slice(0,5));
+
+ if(!diaryCache.length){
+  $('diaryList').innerHTML='<div class="empty">Ainda não existem registos no diário.</div>';
+  return;
+ }
+
+ $('diaryList').innerHTML=diaryCache.map(entry=>`
+  <article class="entry">
+   <h3>${esc(entry.title)}</h3>
+   <div class="muted">
+    ${esc(worksCache.find(w=>w.id===entry.work_id)?.name||'Obra')}
+    · ${datePt(entry.entry_date)}
+    · ${esc(entry.category||'')}
+   </div>
+   <p>${esc(entry.description||'')}</p>
+   <div id="photos-${esc(entry.id)}" class="photo-grid"></div>
+  </article>
+ `).join('');
+
+ for(const entry of diaryCache){
+  await loadPhotos(entry.id);
+ }
+}
+
+// CARREGAR FOTOGRAFIAS PRIVADAS
+async function loadPhotos(entryId){
+ const target=$('photos-'+entryId);
+ if(!target)return;
+
+ const {data,error}=await db.from('photos')
+  .select('storage_path')
+  .eq('diary_entry_id',entryId);
+
+ if(error){
+  target.textContent='Erro ao carregar fotografias.';
+  return;
+ }
+
+ for(const photo of data||[]){
+  const {data:result,error:signedError}=await db.storage
+   .from(BUCKET)
+   .createSignedUrl(photo.storage_path,3600);
+
+  if(signedError)continue;
+
+  const link=document.createElement('a');
+  link.href=result.signedUrl;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.className='photo';
+
+  const img=document.createElement('img');
+  img.src=result.signedUrl;
+  img.alt='Fotografia da obra';
+  img.loading='lazy';
+
+  link.appendChild(img);
+  target.appendChild(link);
+ }
+}
+
+// ARRANQUE
+async function startApp(){
+ if(!window.supabase){
+  notify('Não foi possível carregar a biblioteca Supabase. Verifica a ligação à Internet.');
+  return;
+ }
+
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+  notify('Erro de sessão: '+error.message);
+  return;
+ }
+
+ currentUser=data.session?.user||null;
+ await updateAuthView();
+
+ db.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  updateAuthView();
+ });
+}
+
+startApp();
+</script>
+</body>
+</html>
+
